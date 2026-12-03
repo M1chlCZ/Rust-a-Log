@@ -21,3 +21,5 @@ rocket
 /adapters/java/target/
 /adapters/node/node_modules/
 __pycache__/
+
+.DS_Store

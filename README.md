@@ -11,7 +11,7 @@ File tails use backward scans in 64 KiB blocks. The TUI shows named sources, con
 Install with [Rust](https://rustup.rs/):
 
 ```sh
-cargo install rust-a-log --version 0.1.1 --locked
+cargo install rust-a-log --version 0.2.0 --locked
 rual app.log -e -w -n 20
 # Or start the live receiver and terminal interface:
 rual tui
@@ -21,8 +21,9 @@ This shows the last 20 errors or warnings and follows new records. Press Ctrl+C 
 For a one-time text search, run `rual app.log -g timeout --ignore-case --once`.
 See [Live sources and TUI](#live-sources-and-tui) for application streams and [Language adapters](adapters/README.md) for integrations.
 
-Version **0.1.1** adds LAN connections and Python and Ruby adapters.
-Version **0.1.0** adds the local receiver, TUI, and first four adapters. Adapter source packages are in this repository.
+Version **0.2.0** adds complete structured fields in compact TUI rows and the verified Windows LAN guide.
+Version **0.1.1** added LAN connections and Python and Ruby adapters.
+Version **0.1.0** added the local receiver, TUI, and first four adapters. Adapter source packages are in this repository.
 Download native archives and `SHA256SUMS` from [GitHub releases](https://github.com/M1chlCZ/Rust-a-Log/releases).
 Linux archives use musl for static linking. Windows archives contain `rual.exe`.
 macOS archives support Intel and Apple Silicon. Binaries are unsigned and are not notarized.
@@ -169,13 +170,12 @@ sources are present. Long rows are not cut off at 300 characters: use Shift + ar
 to see the rest. Newlines and tabs are escaped in the row instead of hiding later
 message text. Enter retains the full message, original timestamp/timezone, source,
 and formatted fields. Row times use the record's timezone; JSON and plain stream
-output are unchanged. These display updates are in the GitHub source build, not
-the already published 0.1.1 archives.
+output are unchanged. These display updates are included in the 0.2.0 release.
 
 ## Connect services across a LAN
 
 You can collect remote application logs on your workstation, or view a receiver on another machine.
-Use version 0.1.1 or later at both ends. The receiver needs a token for every non-loopback bind.
+Use version 0.2.0 or later at both ends. The receiver needs a token for every non-loopback bind.
 
 On the machine that collects logs, set a random token and bind its LAN IP:
 
@@ -319,7 +319,7 @@ The logger is published on crates.io as `rust-a-log` (the Rust import name is
 
 ```toml
 [dependencies]
-rust-a-log = { version = "0.1.1", default-features = false }
+rust-a-log = { version = "0.2.0", default-features = false }
 ```
 
 Then import and use it:

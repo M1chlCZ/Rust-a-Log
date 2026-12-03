@@ -297,9 +297,7 @@ mod tests {
 
     fn request_fixture(message: &str) -> (Vec<Event>, Vec<Source>) {
         let mut state = live::State::default();
-        let id = state
-            .register("billing-api".into(), "go".into())
-            .unwrap();
+        let id = state.register("billing-api".into(), "go".into()).unwrap();
         state.push(
             id,
             live::Record {

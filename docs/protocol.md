@@ -57,7 +57,7 @@ Sequence gives receiver order. Application timestamps do not guarantee a global 
 Reconnects create new sessions. The same source name can occur on several sessions.
 There is no disk replay. Queues, disconnects, crashes, and expired history can discard records.
 
-## Remote viewers (version 0.1.1 and later)
+## Remote viewers (protocol 1)
 
 A viewer sends this instead of registration:
 

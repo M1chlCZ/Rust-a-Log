@@ -147,7 +147,7 @@ Then add it to the application:
 <dependency>
   <groupId>io.github.m1chlcz</groupId>
   <artifactId>rual-adapter</artifactId>
-  <version>0.1.1-SNAPSHOT</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

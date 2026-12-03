@@ -14,7 +14,12 @@ assert tag == f'v{version}', 'Release tag must match Cargo.toml'
 binary = source / 'target' / target / 'release' / ('rual.exe' if 'windows' in target else 'rual')
 result = subprocess.run([str(binary), '--version'], capture_output=True, text=True, check=True)
 assert result.stdout.strip() == f'rual {version}', result.stdout
-members = [(binary, binary.name), (source / 'LICENSE', 'LICENSE'), (source / 'README.md', 'README.md')]
+members = [
+    (binary, binary.name),
+    (source / 'LICENSE', 'LICENSE'),
+    (source / 'README.md', 'README.md'),
+    (source / 'CHANGELOG.md', 'CHANGELOG.md'),
+]
 for directory in ('docs', 'adapters'):
     for path in (source / directory).rglob('*'):
         if path.is_file() and not any(part in ('target', 'bin', 'obj', 'node_modules', '__pycache__') for part in path.parts):
