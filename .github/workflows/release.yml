@@ -125,6 +125,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || github.ref_name }}
       - uses: actions/download-artifact@v8
         with:
           name: release-binaries
